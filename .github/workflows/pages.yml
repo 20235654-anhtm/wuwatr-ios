@@ -1,9 +1,7 @@
 # Deploys p1-pip/ to GitHub Pages (requires a public repo, or a paid/student plan for private Pages).
 name: Deploy P1 to Pages
+# Manual only while the repo is private (Pages unavailable). Re-add a `push:` trigger once Pages is enabled.
 on:
-  push:
-    branches: [main]
-    paths: ["p1-pip/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
