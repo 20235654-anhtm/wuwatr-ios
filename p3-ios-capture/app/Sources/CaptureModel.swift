@@ -127,10 +127,7 @@ final class CaptureModel: NSObject, ObservableObject, SCContentSharingPickerObse
         _ picker: SCContentSharingPicker, didUpdateWith filter: SCContentFilter, for stream: SCStream?
     ) {
         log("picker: đã chọn nội dung (stream có sẵn=\(stream != nil))")
-        if let stream {
-            stream.updateContentFilter(filter) { err in log("updateContentFilter: \(String(describing: err))") }
-            return
-        }
+        if stream != nil { return } // iOS không có updateContentFilter; stream cũ vẫn chạy
         Task { await self.startStream(filter) }
     }
 
