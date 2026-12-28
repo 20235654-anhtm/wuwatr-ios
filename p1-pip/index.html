@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>wuwatr – P1 PiP test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>P1 · Dynamic PiP test</h1>
+    <p id="env" class="muted"></p>
+  </header>
+
+  <section class="card">
+    <label for="mode">Kỹ thuật</label>
+    <select id="mode">
+      <option value="D">D · Video MP4 tĩnh (P1.1 – đối chứng)</option>
+      <option value="A">A · Canvas → captureStream()</option>
+      <option value="B">B · Canvas → WebCodecs → ManagedMediaSource</option>
+      <option value="C">C · Video nền + TextTrack cue động</option>
+    </select>
+    <p id="modeInfo" class="muted"></p>
+
+    <div class="stage">
+      <video id="video" playsinline muted loop autoplay></video>
+    </div>
+
+    <div class="row">
+      <button id="btnPrepare">1 · Chuẩn bị</button>
+      <button id="btnPip" class="primary">2 · Start PiP</button>
+    </div>
+    <div class="row">
+      <button id="btnPrev">◀ Câu trước</button>
+      <button id="btnNext">Câu sau ▶</button>
+      <label class="check"><input type="checkbox" id="auto"> Tự đổi mỗi 3 s</label>
+    </div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="autoPip" checked> Tự vào PiP khi rời Safari</label>
+    </div>
+    <p id="status" class="status">Chưa chuẩn bị</p>
+  </section>
+
+  <section class="card">
+    <h2>Cách test trên iPhone</h2>
+    <ol>
+      <li>Chọn kỹ thuật → <b>Chuẩn bị</b> → chờ video chạy → <b>Start PiP</b>.</li>
+      <li>Bật <b>Tự đổi mỗi 3 s</b>, chuyển sang WuWa, quan sát PiP 1–10 phút.</li>
+      <li>Trong PiP luôn có <b>đồng hồ</b> và <b>#câu</b>: nếu đồng hồ đứng → JS/video bị dừng ở nền.</li>
+      <li>Quay lại Safari, bấm <b>Copy log</b> và gửi log cho Claude.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2 class="grow">Log</h2>
+      <button id="btnCopy">Copy log</button>
+      <button id="btnClear">Xoá</button>
+    </div>
+    <pre id="log"></pre>
+  </section>
+
+  <script src="lines.js"></script>
+  <script src="fmp4.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

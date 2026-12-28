@@ -1,0 +1,26 @@
+# Deploys p1-pip/ to GitHub Pages (requires a public repo, or a paid/student plan for private Pages).
+name: Deploy P1 to Pages
+on:
+  push:
+    branches: [main]
+    paths: ["p1-pip/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}p1-pip/" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p _site/p1-pip
+          cp -r p1-pip/index.html p1-pip/*.js p1-pip/*.css p1-pip/media _site/p1-pip/
+          printf '<!DOCTYPE html><meta http-equiv="refresh" content="0;url=p1-pip/">' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: d
+        uses: actions/deploy-pages@v4
