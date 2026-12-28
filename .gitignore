@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 p2-detector/data/
 p2-detector/out/
+p3-ios-capture/app/Generated/
+p3-ios-capture/app/*.xcodeproj/
+p3-ios-capture/app/build/
